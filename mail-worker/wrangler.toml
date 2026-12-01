@@ -11,7 +11,7 @@ enabled = true
 [[d1_databases]]
 binding = "db"
 database_id = "171ab49c-6619-4a38-a8a7-2be03c0dacea"
-# database_name = "填写你的D1数据库名称"
+# database_name = "cloud-mail-db"
 
 # KV Namespace
 [[kv_namespaces]]

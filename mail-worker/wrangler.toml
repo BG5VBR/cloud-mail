@@ -8,10 +8,10 @@ keep_vars = true
 enabled = true
 
 # D1 Database
-#[[d1_databases]]
-#binding = "db"
-#database_name = ""
-#database_id = ""
+[[d1_databases]]
+binding = "db"
+database_id = "171ab49c-6619-4a38-a8a7-2be03c0dacea"
+# database_name = "填写你的D1数据库名称"
 
 # KV Namespace
 [[kv_namespaces]]
@@ -19,17 +19,19 @@ binding = "kv"
 id = "e1837f3576a44ade8806e57b868749e0"
 
 # R2 Storage
-#[[r2_buckets]]
-#binding = "r2"
-#bucket_name = ""
+[[r2_buckets]]
+binding = "r2"
+bucket_name = "cloud-mail-r2"
 
 # Email
 [[send_email]]
 name = "forward"
 
+# AI
 [ai]
 binding = "ai"
 
+# Static Assets
 [assets]
 binding = "assets"
 directory = "./dist"
@@ -43,6 +45,7 @@ run_worker_first = [
   "/realtime"
 ]
 
+# Scheduled Tasks
 [triggers]
 crons = ["0 * * * *"]
 
@@ -55,6 +58,7 @@ class_name = "MailHub"
 tag = "v1"
 new_sqlite_classes = ["MailHub"]
 
+# Environment Variables
 [vars]
 #ai_model = ""
 #analysis_cache = false
@@ -64,5 +68,6 @@ new_sqlite_classes = ["MailHub"]
 #password = ""
 #jwt_secret = ""
 
+# Build
 [build]
 command = "pnpm --prefix ../mail-vue install && pnpm --prefix ../mail-vue run build"

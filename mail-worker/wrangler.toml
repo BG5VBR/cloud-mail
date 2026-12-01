@@ -1,17 +1,68 @@
-# ...
-[ai]
-binding = "ai"
 
+name = "cloud-mail"
+main = "src/index.js"
+compatibility_date = "2025-06-04"
+keep_vars = true
+
+[observability]
+enabled = true
+
+# D1 Database
+#[[d1_databases]]
+#binding = "db"
+#database_name = ""
+#database_id = ""
+
+# KV Namespace
+[[kv_namespaces]]
+binding = "kv"
+id = "e1837f3576a44ade8806e57b868749e0"
+
+# R2 Storage
+#[[r2_buckets]]
+#binding = "r2"
+#bucket_name = ""
+
+# Email
 [[send_email]]
 name = "forward"
 
-[[kv_namespaces]]
-binding = "KV"
-id = "e1837f3576a44ade8806e57b868749e0"
+[ai]
+binding = "ai"
 
-[[unsafe.bindings]]
+[assets]
+binding = "assets"
+directory = "./dist"
+not_found_handling = "single-page-application"
+run_worker_first = [
+  "/api/*",
+  "/oss/*",
+  "/static/*",
+  "/attachments/*",
+  "/proxy",
+  "/realtime"
+]
+
+[triggers]
+crons = ["0 * * * *"]
+
+# Durable Objects
+[[durable_objects.bindings]]
 name = "ws"
-type = "durable_object_namespace"
 class_name = "MailHub"
-namespace_id = "5e25047cf6e14d1b863ed84c1b98c098"
-# ...
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["MailHub"]
+
+[vars]
+#ai_model = ""
+#analysis_cache = false
+#orm_log = false
+#domain = []
+#admin = ""
+#password = ""
+#jwt_secret = ""
+
+[build]
+command = "pnpm --prefix ../mail-vue install && pnpm --prefix ../mail-vue run build"
